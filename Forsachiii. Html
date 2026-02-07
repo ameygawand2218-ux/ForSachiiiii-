@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+  }
+
+  h1 {
+    position: absolute;
+    top: 30%;
+    font-size: 3.5em;
+    color: #fff;
+    text-shadow: 2px 2px 10px #000;
+    animation: float 2s ease-in-out infinite alternate;
+    text-align: center;
+  }
+
+  h2 {
+    position: absolute;
+    top: 50%;
+    font-size: 2em;
+    color: #fff;
+    text-shadow: 2px 2px 8px #000;
+    text-align: center;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-20px); }
+  }
+
+  .balloon {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: red;
+    border-radius: 50% 50% 50% 50%;
+    animation: rise 5s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(100vh) translateX(0); }
+    100% { transform: translateY(-100vh) translateX(100px); }
+  }
+
+  .balloon:nth-child(2) { background: orange; left: 20%; animation-duration: 6s; }
+  .balloon:nth-child(3) { background: yellow; left: 40%; animation-duration: 7s; }
+  .balloon:nth-child(4) { background: green; left: 60%; animation-duration: 5.5s; }
+  .balloon:nth-child(5) { background: blue; left: 80%; animation-duration: 6.5s; }
+
+  .string {
+    width: 2px;
+    height: 50px;
+    background: #333;
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+  }
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday Sachiiii! 🎉</h1>
+<h2>From Amey ❤️</h2>
+
+<div class="balloon"><div class="string"></div></div>
+<div class="balloon"><div class="string"></div></div>
+<div class="balloon"><div class="string"></div></div>
+<div class="balloon"><div class="string"></div></div>
+<div class="balloon"><div class="string"></div></div>
+
+<script>
+  const colors = ['#ff0a54','#ff477e','#ff7096','#ff85a1','#fbb1b1','#f9bec7','#f7cad0','#fae0e4'];
+
+  function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.style.position = 'fixed';
+    confetti.style.width = '10px';
+    confetti.style.height = '10px';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.top = '-10px';
+    confetti.style.opacity = Math.random();
+    confetti.style.borderRadius = '50%';
+    confetti.style.pointerEvents = 'none';
+    document.body.appendChild(confetti);
+
+    const speed = Math.random() * 3 + 2;
+    const rotate = Math.random() * 360;
+
+    const fall = setInterval(() => {
+      let top = parseFloat(confetti.style.top);
+      if(top > window.innerHeight) {
+        confetti.remove();
+        clearInterval(fall);
+      } else {
+        confetti.style.top = top + speed + 'px';
+        confetti.style.transform = `rotate(${rotate + top}deg)`;
+      }
+    }, 20);
+  }
+
+  setInterval(createConfetti, 100);
+</script>
+
+</body>
+</html>
